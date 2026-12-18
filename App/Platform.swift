@@ -17,7 +17,7 @@ enum Platform {
         #endif
     }
 
-    static var opmlType: UTType {
-        UTType(filenameExtension: "opml", conformingTo: .xml) ?? .xml
-    }
+    /// The OPML type declared in Info.plist (UTImportedTypeDeclarations). The system has no type for .opml files
+    /// of its own, so without the declaration a downloaded .opml file is only data and cannot be selected.
+    static let opmlType = UTType(importedAs: "org.opml.opml", conformingTo: .xml)
 }
