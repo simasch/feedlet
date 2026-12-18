@@ -27,7 +27,8 @@ Open `Feedlet.xcodeproj`, pick *My Mac*, a simulator or a device as the destinat
 From the terminal:
 
 ```sh
-Scripts/build-app.sh                       # build "build/Feedlet.app" (macOS, Release)
+./build.sh                                 # build "build/Feedlet.app" (macOS, Release)
+./install.sh                               # build and install it into /Applications
 Scripts/release.sh [--upload]              # App Store archives, see docs/app-store-release.md
 open "build/Feedlet.app"
 
@@ -77,7 +78,6 @@ FeedletKit/              Local Swift package with the platform-independent core
     HTMLText.swift         Tag stripping and escaping helpers
   Tests/FeedletKitTests/
 Scripts/
-  build-app.sh             Release build of the Mac app
   make-icon.swift          Generates the app icons from Design/AppIcon.png
   release.sh               App Store archives and upload (iOS + macOS)
   ExportOptions.plist      Export settings for release.sh
