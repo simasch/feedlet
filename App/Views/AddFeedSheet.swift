@@ -105,6 +105,7 @@ struct AddFeedSheet: View {
             } catch let error as URLError where error.code == .cancelled {
                 // UC-001 A7: the retrieval was abandoned.
             } catch {
+                // UC-001 BR-011: the retrieval message; a connection problem keeps the device's own text.
                 errorMessage = error.localizedDescription
             }
             isAdding = false

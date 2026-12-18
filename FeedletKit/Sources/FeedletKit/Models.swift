@@ -56,6 +56,7 @@ public enum FeedError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .invalidURL: "That doesn't look like a valid web address."
+        // UC-001 BR-011: an advertised address that is no feed is named as such.
         case .notAFeed: "The document is not an RSS or Atom feed."
         case .noFeedFound: "No feed was found at that address."
         case .alreadySubscribed: "You are already subscribed to this feed."
@@ -65,7 +66,9 @@ public enum FeedError: LocalizedError {
         case .importFailed: "The subscriptions could not be imported. Please try again."
         case .exportFailed: "The subscriptions could not be exported."
         case .badResponse: "The server returned an unexpected response."
+        // UC-001 BR-011: an error answer names its error number.
         case .http(let code): "The server responded with HTTP \(code)."
+        // UC-001 BR-011: a damaged feed names what is damaged.
         case .parse(let message): "The feed could not be parsed: \(message)"
         }
     }

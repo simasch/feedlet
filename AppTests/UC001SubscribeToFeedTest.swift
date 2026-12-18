@@ -375,6 +375,60 @@ struct UC001SubscribeToFeedTest {
         }
     }
 
+    // MARK: - BR-011 Retrieval messages
+
+    @Test("BR-011: an error answer names its error number", arguments: [500, 404])
+    func errorAnswerNamesItsNumber(status: Int) async throws {
+        try await withForm(answers: [feedURL: .document("Error", status: status)]) { form in
+            try await form.submit("https://example.com/feed.xml")
+            try await form.waitForText("The server responded with HTTP \(status).")
+
+            #expect(form.isOpen)
+            #expect(form.store.feeds.isEmpty)
+        }
+    }
+
+    @Test("BR-011: a damaged feed names what is damaged")
+    func damagedFeedNamesTheDamage() async throws {
+        let broken = "<?xml version=\"1.0\"?><rss version=\"2.0\"><channel><title>Broken"
+        try await withForm(answers: [feedURL: .document(broken)]) { form in
+            let before = try await form.texts()
+            try await form.submit("https://example.com/feed.xml")
+            let message = try await form.waitForNewText(notIn: before)
+
+            let prefix = "The feed could not be parsed: "
+            #expect(message.hasPrefix(prefix))
+            #expect(!message.dropFirst(prefix.count).trimmingCharacters(in: .whitespaces).isEmpty)
+            #expect(form.store.feeds.isEmpty)
+        }
+    }
+
+    @Test("BR-011: an advertised address that is not a feed is named as such")
+    func advertisedAddressThatIsNoFeedIsNamed() async throws {
+        try await withForm(answers: [
+            siteURL: .document(Documents.webPage(advertising: ["/feed.xml"])),
+            feedURL: .document(Documents.webPage(advertising: [])),
+        ]) { form in
+            try await form.submit("https://example.com/")
+            try await form.waitForText("The document is not an RSS or Atom feed.")
+
+            #expect(form.isOpen)
+            #expect(form.store.feeds.isEmpty)
+        }
+    }
+
+    @Test("BR-011: a publisher that does not answer in time or cannot be reached shows the device's own text",
+          arguments: [URLError.Code.timedOut, .cannotFindHost, .notConnectedToInternet])
+    func connectionProblemShowsDeviceText(code: URLError.Code) async throws {
+        try await withForm(answers: [feedURL: .failure(code)]) { form in
+            try await form.submit("https://example.com/feed.xml")
+            try await form.waitForText(URLError(code).localizedDescription)
+
+            #expect(form.isOpen)
+            #expect(form.store.feeds.isEmpty)
+        }
+    }
+
     // MARK: - A6 Already subscribed, BR-002 No duplicate subscriptions
 
     @Test("A6, BR-002: a feed already in the library is not added again")

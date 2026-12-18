@@ -68,7 +68,7 @@ _None — a missing network connection is handled when the feed is retrieved (A5
 **Trigger:** The Feed Publisher does not answer within the response time limit (BR-007) or answers with an error, for the entered address or for the advertised feed, or the retrieved feed cannot be read (step 5 or step 6)  
 **Flow:**
 
-1. System displays a message that describes the problem in the form.
+1. System displays the message for the problem in the form (BR-011).
 2. Reader corrects the address or cancels.
 3. Use case continues at step 3. *(or ends when the Reader cancels)*
 
@@ -154,3 +154,14 @@ The Reader can cancel until the library is saved. A cancelled subscription adds 
 ### BR-010: An Address Is Required
 
 The Reader can confirm the form only when the address field holds something other than spaces. With an empty address the form cannot be confirmed, and no message is shown.
+
+### BR-011: Retrieval Messages
+
+The form names the problem of a failed retrieval (A5):
+
+| Problem                                                              | Message                                                        |
+|----------------------------------------------------------------------|----------------------------------------------------------------|
+| The Feed Publisher answers with an error                             | "The server responded with HTTP <code>." with the error number |
+| The retrieved feed is damaged                                        | "The feed could not be parsed: " followed by what is damaged   |
+| The advertised feed is not a feed                                    | "The document is not an RSS or Atom feed."                     |
+| The Feed Publisher does not answer in time or cannot be reached      | The device's own description of the connection problem, such as "The request timed out." |

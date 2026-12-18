@@ -11,7 +11,7 @@
 
 ## Preconditions
 
-- The Reader has a subscription file exported from a feed reader
+_None — whether the selected file is a subscription file is checked in step 4 (A1)._
 
 ## Main Success Scenario
 
@@ -77,7 +77,7 @@ The file is an OPML subscription list. Folders in the file are flattened: every 
 
 ### BR-002: No Duplicates on Import
 
-An entry whose feed address is already subscribed is skipped (UC-001 BR-002). When the file holds the same feed address more than once, only its first entry is imported. Addresses are compared after they are checked by BR-005.
+An entry whose feed address is already subscribed is skipped (UC-001 BR-002). When the file holds the same feed address more than once, only its first entry is imported. Addresses are compared as BR-005 accepts them, without retrieving the feeds: unlike on subscribe, the address after redirects is not known. A feed that the file lists under an address redirecting to an already subscribed feed is therefore added a second time; the Reader removes one of the two with UC-002.
 
 ### BR-003: Imported Feed Title
 
@@ -89,7 +89,7 @@ Imported feeds are listed by the subscription order (UC-001 BR-005).
 
 ### BR-005: Feed Addresses on Import
 
-Each entry's feed address is accepted by the same rules as on subscribe (UC-001 BR-001): spaces are ignored, a `feed:` address is turned into the web address that follows it, and an address without a scheme is completed to `https://`. An entry whose address is still not an `http` or `https` address with a host name is skipped; the other entries are imported.
+Each entry's feed address is accepted by the rules for an entered address (UC-001 BR-001). An entry whose address those rules reject is skipped; the other entries are imported.
 
 ### BR-006: Only Saved Imports Are Added
 

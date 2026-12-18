@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "findings": [
+    {
+      "fingerprint": "45620ce8405907598f398342e4fe8fc60c1bfde2",
+      "code": "SPEC_CHANGED_AFTER_STATUS",
+      "path": "use_cases/UC-001-subscribe-to-feed.md",
+      "element": "UC-001",
+      "message": "UC-001 is Done, but it changed after that status was set in 7803ca8 (A5; BR-011 new); audit A5, BR-011 again (state 76c958da)"
+    },
+    {
+      "fingerprint": "d5db3005dc030dc091ac509335a92102760b1555",
+      "code": "SPEC_CHANGED_AFTER_STATUS",
+      "path": "use_cases/UC-006-import-subscriptions.md",
+      "element": "UC-006",
+      "message": "UC-006 is Done, but it changed after that status was set in e7c4170 (Pre-1; BR-002; BR-005); audit Pre-1, BR-002, BR-005 again (state d965f981)"
+    }
+  ]
+}
